@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json",
     "test": "bun test",
+    "test:coverage": "bun test --coverage --coverage-reporter=lcov --coverage-dir=.reports/coverage --reporter=junit --reporter-outfile=.reports/junit.xml",
     "bundle": "bun tools/bundle.ts",
     "ci": "bun run lint && bun run typecheck && bun run test",
     "changeset": "changeset"
