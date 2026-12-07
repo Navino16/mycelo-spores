@@ -1,19 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>Navino16/.github#1.4.0"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "The Bun version passed to the kit's CI, which has no bun-version-file input",
-      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
-      "matchStrings": ["bun-version: (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
-      "depNameTemplate": "bun",
-      "datasourceTemplate": "npm"
-    }
-  ],
+  "extends": ["github>Navino16/.github#1.5.0"],
   "packageRules": [
     {
-      "description": "Bun moves as one: .bun-version, the CI input and the types, which must not describe a newer runtime (see .ncurc.js)",
+      "description": "Bun moves as one: .bun-version and the types, which must not describe a newer runtime (see .ncurc.js)",
       "matchPackageNames": ["bun", "@types/bun", "bun-types"],
       "groupName": "bun",
       "automerge": false

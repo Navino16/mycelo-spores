@@ -13,11 +13,10 @@ permissions:
 
 jobs:
   ci:
-    uses: Navino16/.github/.github/workflows/ci.yml@1.4.0
+    uses: Navino16/.github/.github/workflows/ci.yml@1.5.0
     with:
       package-manager: bun
-      # The kit has no bun-version-file input: keep it equal to .bun-version (Renovate moves both).
-      bun-version: 1.4.0
+      bun-version-file: .bun-version
       build-script: ""
       coverage-files: .reports/coverage/lcov.info
     secrets: inherit
