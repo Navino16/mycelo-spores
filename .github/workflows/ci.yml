@@ -1,38 +1,27 @@
-name: ci
+name: CI
 
 on:
-  push:
-    branches: [main, develop]
   pull_request:
-  workflow_dispatch:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: .bun-version
-
-      - run: bun install --frozen-lockfile
-
-      - run: bun run lint
-      - run: bun run typecheck
-      - run: bun run test
+  ci:
+    uses: Navino16/.github/.github/workflows/ci.yml@1.5.0
+    with:
+      package-manager: bun
+      bun-version-file: .bun-version
+      build-script: ""
+      coverage-files: .reports/coverage/lcov.info
+    secrets: inherit
 
   changeset:
-    # Only a pull request has a base to compare against, and the gate exists to make a
-    # contributor declare their version impact where a reviewer sees it (design §3.1).
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -47,4 +36,6 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - run: bun run changeset -- status --since=origin/${{ github.base_ref }}
+      - env:
+          BASE: ${{ github.base_ref }}
+        run: bun run changeset -- status --since="origin/$BASE"

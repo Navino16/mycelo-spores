@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>Navino16/.github#1.5.0"],
+  "packageRules": [
+    {
+      "description": "Bun moves as one: .bun-version and the types, which must not describe a newer runtime (see .ncurc.js)",
+      "matchPackageNames": ["bun", "@types/bun", "bun-types"],
+      "groupName": "bun",
+      "automerge": false
+    },
+    {
+      "description": "typescript-eslint peers typescript <6.1.0 (see .ncurc.js)",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    },
+    {
+      "description": "The release path must not take an unreviewed bump (see .ncurc.js)",
+      "matchPackageNames": ["@changesets/cli"],
+      "automerge": false
+    }
+  ]
+}
