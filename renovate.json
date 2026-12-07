@@ -17,6 +17,11 @@
       "description": "The release path must not take an unreviewed bump (see .ncurc.js)",
       "matchPackageNames": ["@changesets/cli"],
       "automerge": false
+    },
+    {
+      "description": "Spores reference each other through the workspace: they are not published to npm",
+      "matchPackageNames": ["@mycelo/spore-*"],
+      "enabled": false
     }
   ]
 }
