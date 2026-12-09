@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>Navino16/.github#1.7.0"],
+  "extends": ["github>Navino16/.github#1.7.1"],
   "packageRules": [
     {
       "description": "Bun moves as one: .bun-version and the types, which must not describe a newer runtime (see .ncurc.js)",
