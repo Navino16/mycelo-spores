@@ -14,7 +14,7 @@
       "allowedVersions": "<6.1.0"
     },
     {
-      "description": "The release path must not take an unreviewed bump (see .ncurc.js)",
+      "description": "The release path is bumped only after a probe of `changeset version` (see .ncurc.js)",
       "matchPackageNames": ["@changesets/cli"],
       "automerge": false
     },
