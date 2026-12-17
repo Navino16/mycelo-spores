@@ -14,7 +14,7 @@ export default {
     '@types/bun',
     'bun-types',
 
-    // Pinned exactly: the release path must not take an unreviewed minor bump.
+    // Pinned exactly, bumped only after a probe of `changeset version`.
     '@changesets/cli',
   ],
 }
